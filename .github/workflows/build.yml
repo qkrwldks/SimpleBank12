@@ -1,0 +1,24 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build with retry
+        run: |
+          for i in 1 2 3 4 5; do
+            mvn -B clean package && exit 0
+            echo "빌드 실패, 30초 후 재시도 ($i/5)"
+            sleep 30
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleBank
+          path: target/SimpleBank-1.0.jar
