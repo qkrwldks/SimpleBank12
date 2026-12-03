@@ -1,0 +1,24 @@
+name: SimpleBank
+version: '1.0'
+main: com.example.simplebank.BankPlugin
+api-version: '26.3'
+commands:
+  bank:
+    aliases: [은행]
+    description: 은행 명령어
+  coin:
+    aliases: [코인]
+    description: 모의 코인 투자
+  land:
+    aliases: [영토]
+    description: 영토 시스템
+permissions:
+  simplebank.admin:
+    description: 코인 관리자 명령어
+    default: op
+  simplebank.fee.zero:
+    description: 코인 거래 수수료 0%
+    default: false
+  simplebank.land.bypass:
+    description: 영토 보호 무시
+    default: op
